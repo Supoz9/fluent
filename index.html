@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fluent, coach d'anglais oral (Gemini)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7f6f2,#10181b);--card:light-dark(#ffffff,#18242a);--ink:light-dark(#15202b,#e8eef0);--mute:light-dark(#5c6670,#9aaab2);--line:light-dark(#e3e0d8,#2a3a41);--teal:light-dark(#1f4e5f,#7cc3d6);--red:light-dark(#c8372d,#ff7a6e);--me:light-dark(#1f4e5f,#2b5f70);--sun:#f2b134}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+button,select,textarea,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:0 16px;font-weight:600}
+button:focus-visible,textarea:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(4vw,14px)}
+.small{font-size:13px;color:var(--mute)}
+header{padding:22px 0 10px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font-size:clamp(28px,5vw,40px)}h1 b{color:var(--red)}
+.lvl{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 12px}
+.lvl strong{font:700 24px Sora,sans-serif;color:var(--teal)}
+nav{display:flex;gap:4px;margin-top:14px;border-bottom:1px solid var(--line);overflow-x:auto}
+nav button{background:none;border-radius:10px 10px 0 0;color:var(--mute);border-bottom:3px solid transparent;flex:none}
+nav button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--red)}
+main{padding:18px 0 40px}
+.view[hidden],[hidden]{display:none!important}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:12px;margin-top:14px}
+.sc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px 14px 20px;text-align:left;position:relative;display:block;width:100%;min-height:96px;font-weight:400}
+.sc::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:4px;border-radius:0 4px 4px 0;background:var(--teal)}
+.sc.test::before{background:var(--red)}
+.sc h3{font-size:17px;margin-bottom:4px}.sc p{margin:0;font-size:14px;color:var(--mute)}
+.sc:hover{border-color:var(--teal)}
+.hint{background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:12px 14px;margin-top:14px;font-size:14px}
+.hint.warn{border:1px solid var(--red)}
+.ticket{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:var(--teal);color:#fff;border-radius:16px 16px 0 0;padding:12px 16px}
+.ticket h2{font-size:18px}.ticket .small{color:#d6e9ef}
+.chat{background:var(--card);border:1px solid var(--line);border-top:0;height:min(58vh,560px);overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:85%;padding:10px 14px;border-radius:16px;white-space:pre-wrap;overflow-wrap:anywhere}
+.ai{align-self:flex-start;background:light-dark(#eef3f4,#223239);border-bottom-left-radius:4px}
+.me{align-self:flex-end;background:var(--me);color:#fff;border-bottom-right-radius:4px}
+.ai .say{background:none;min-height:32px;padding:0 6px;color:var(--teal);font-size:13px}
+.helpbox{align-self:stretch;background:light-dark(#fff7e3,#2d2714);border:1px solid var(--sun);border-radius:12px;padding:10px 14px;font-size:14px;white-space:pre-wrap}
+.bar{background:var(--card);border:1px solid var(--line);border-top:0;border-radius:0 0 16px 16px;padding:10px;display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:end}
+textarea,input[type=password],input[type=text]{width:100%;min-height:48px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg);font-size:16px}
+textarea{max-height:160px;resize:vertical}
+.mic{width:52px;height:52px;border-radius:50%;padding:0;background:var(--red);color:#fff}
+.mic.on{animation:pulse 1.2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 10px light-dark(#c8372d33,#ff7a6e33)}}
+.send{background:var(--teal);color:#fff}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.ghost{background:var(--card);border:1px solid var(--line)}
+.end{background:var(--red);color:#fff;margin-left:auto}
+.opt{display:flex;align-items:center;gap:6px;font-size:14px}
+select{border:1px solid var(--line);border-radius:10px;min-height:44px;background:var(--card);padding:0 8px;max-width:100%}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-top:14px}
+.card h3{font-size:18px;margin-bottom:10px}
+.big{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.big strong{font:700 clamp(44px,9vw,64px)/1 Sora,sans-serif;color:var(--red)}
+.row{display:grid;grid-template-columns:7.5em 1fr 2.5em;gap:10px;align-items:center;margin:6px 0;font-size:14px}
+.meter{height:10px;border-radius:6px;background:var(--line);overflow:hidden}.meter i{display:block;height:100%;background:var(--teal);border-radius:6px}
+.row b{text-align:right}
+.err{border-top:1px solid var(--line);padding:10px 0}.err:first-of-type{border-top:0}
+.err s{color:var(--red)}.err ins{text-decoration:none;color:var(--teal);font-weight:600}
+.tag{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:20px;padding:1px 8px;margin-left:6px;color:var(--mute)}
+ul.clean{list-style:none;padding:0;margin:0}ul.clean li{padding:6px 0;border-top:1px solid var(--line)}ul.clean li:first-child{border-top:0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.stat strong{display:block;font:700 32px Sora,sans-serif;color:var(--teal)}
+.empty{color:var(--mute);font-size:15px}
+.field{display:grid;gap:6px;margin:12px 0}.field label{font-weight:600;font-size:14px}
+.ok{color:var(--teal);font-weight:600}.bad{color:var(--red);font-weight:600}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <div class="top">
+    <h1>Fluent<b>.</b> coach d'anglais oral</h1>
+    <div class="lvl"><span class="small">Niveau estimé</span><strong id="lvl">B1+</strong><span class="small">→ C1</span></div>
+  </div>
+  <nav role="tablist">
+    <button role="tab" data-v="talk" aria-selected="true">Parler</button>
+    <button role="tab" data-v="note" aria-selected="false">Carnet</button>
+    <button role="tab" data-v="prog" aria-selected="false">Progrès</button>
+    <button role="tab" data-v="set" aria-selected="false">Réglages</button>
+  </nav>
+</header>
+
+<main class="wrap">
+<section class="view" id="v-talk">
+  <div id="pick">
+    <div class="hint warn" id="noKey" hidden>Ajoute d'abord ta clé API Gemini dans l'onglet <b>Réglages</b>.</div>
+    <h2 style="font-size:24px;margin-top:6px">Choisis une situation</h2>
+    <p class="small" style="margin:6px 0 0">Tu parles (micro) ou tu écris en anglais, ton partenaire répond à voix haute. À la fin : debrief complet en français.</p>
+    <div class="hint" id="expRemind" hidden>Pense à sauvegarder ta progression (dernier export : <span id="expLast"></span>). <button class="ghost" id="exp3" style="margin-left:6px">Exporter</button></div>
+    <div class="grid" id="scs"></div>
+    <div class="hint" id="micHint" hidden>La reconnaissance vocale n'est pas disponible dans ce navigateur. Utilise Chrome, ou touche le micro de ton clavier pour dicter en anglais, puis Envoyer.</div>
+  </div>
+  <div id="talk" hidden>
+    <div class="ticket"><div><h2 id="scT"></h2><span class="small" id="scD"></span></div><span class="small" id="turns">0 réponse</span></div>
+    <div class="chat" id="chat" aria-live="polite"></div>
+    <div class="bar">
+      <button class="mic" id="mic" title="Parler" aria-label="Parler"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+      <textarea id="inp" placeholder="Speak or type in English…" rows="2"></textarea>
+      <button class="send" id="send">Envoyer</button>
+    </div>
+    <div class="tools">
+      <button class="ghost" id="help">Je bloque</button>
+      <label class="opt"><input type="checkbox" id="auto" checked> Voix auto</label>
+      <label class="opt">Débit <select id="rate"><option value="0.85">lent</option><option value="1" selected>normal</option><option value="1.1">rapide</option></select></label>
+      <button class="end" id="end" disabled>Terminer et debrief</button>
+    </div>
+  </div>
+  <div id="deb" hidden></div>
+</section>
+
+<section class="view" id="v-note" hidden>
+  <h2 style="font-size:24px">Ton carnet</h2>
+  <div class="card"><h3>Erreurs récurrentes</h3><div id="cats"></div></div>
+  <div class="card"><h3>Dernières corrections</h3><div id="errs"></div></div>
+  <div class="card"><h3>Vocabulaire à retenir</h3><ul class="clean" id="voc"></ul></div>
+</section>
+
+<section class="view" id="v-prog" hidden>
+  <h2 style="font-size:24px">Ta progression</h2>
+  <div class="stats" style="margin-top:14px" id="stats"></div>
+  <div class="card"><h3>Sessions</h3><ul class="clean" id="hist"></ul></div>
+  <div class="card"><h3>Sauvegarder ma progression</h3><p class="small" style="margin-top:0" id="expInfo"></p><div class="tools"><button class="send" id="exp2">Exporter ma progression</button></div></div>
+</section>
+
+<section class="view" id="v-set" hidden>
+  <h2 style="font-size:24px">Réglages</h2>
+  <div class="card">
+    <h3>Clé API Gemini</h3>
+    <p class="small" style="margin-top:0">Crée une clé gratuite sur <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>. Elle reste uniquement dans ce navigateur.</p>
+    <div class="field"><label for="key">Clé</label><input type="password" id="key" placeholder="AIza…" autocomplete="off"></div>
+    <div class="tools"><button class="send" id="saveKey">Enregistrer et tester</button><span id="keyState" class="small"></span></div>
+    <div class="field"><label for="model">Modèle</label><select id="model"><option value="">(teste la clé pour charger la liste)</option></select>
+    <span class="small">Si un modèle renvoie une erreur de quota, choisis-en un autre (les versions « flash » ou « lite » sont en général gratuites).</span></div>
+  </div>
+  <div class="card">
+    <h3>Voix et micro</h3>
+    <div class="field"><label for="accent">Accent pour la reconnaissance vocale</label><select id="accent"><option value="en-GB">Anglais britannique</option><option value="en-IE">Anglais irlandais</option><option value="en-US">Anglais américain</option></select></div>
+    <div class="field"><label for="voice">Voix du partenaire</label><select id="voice"></select></div>
+    <div class="tools"><button class="ghost" id="testVoice">Écouter la voix</button></div>
+  </div>
+  <div class="card">
+    <h3>Sauvegarde</h3>
+    <p class="small" style="margin-top:0">Ta progression est gardée dans ce navigateur. Exporte-la de temps en temps, ou pour la transférer sur un autre appareil.</p>
+    <div class="tools"><button class="ghost" id="exp">Exporter</button><label class="ghost" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;font-weight:600;cursor:pointer">Importer<input type="file" id="imp" accept=".json,application/json" hidden></label><span id="ioState" class="small"></span></div>
+  </div>
+</section>
+</main>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SC=[
+{k:'test',t:'Test de niveau',d:'6 questions de difficulté croissante, puis estimation CECRL.',b:'This is a friendly placement interview. Ask exactly 6 questions in total, one per turn, increasing in difficulty: 1) personal life (A2), 2) a past experience (B1), 3) an opinion he must justify (B1+), 4) a hypothetical situation (B2), 5) an abstract debate about education or technology (B2+), 6) explaining something technical from his job to a non-specialist (C1). After his 6th answer, thank him warmly and say the test is finished, with no question.'},
+{k:'free',t:'Conversation libre',d:'Ta semaine, tes projets, tes passions.',b:'Casual chat about his week, interests and plans. Follow his lead and dig deeper with follow-up questions.'},
+{k:'erasmus',t:'Réunion Erasmus+',d:'Organiser une mobilité avec une collègue irlandaise.',b:'You are Ciara, a teacher at a partner school in Ireland. Online meeting to organise the upcoming student mobility: dates, accommodation, work placements, safety, activities, budget. At some point raise one realistic problem to solve together.'},
+{k:'tutor',t:'Tuteur en entreprise',d:'Présenter un élève en PFMP à son tuteur.',b:'You are Declan, workplace tutor in an Irish IT and electrical company welcoming one of his vocational students for a work placement. Ask about the student\'s skills, schedule, objectives, evaluation and what to do if there is a problem.'},
+{k:'tech',t:'Expliquer la technique',d:'Réseau, faille, montage : simplifier pour un non-spécialiste.',b:'You are a curious non-technical person. Ask him to explain things from his field (networks, cybersecurity, electronics, electrical installations, smart homes) and ask naive follow-up questions so he must simplify and rephrase.'},
+{k:'dnl',t:'Cours en anglais (DNL)',d:'Faire cours en anglais, gérer les questions des élèves.',b:'You play a French vocational high-school student in his class during a lesson taught in English (CLIL). He teaches a short topic from his subject; you ask questions, sometimes misunderstand, ask for examples or repetition.'},
+{k:'jury',t:'Oral de certification DNL',d:'Jury : motivations, Erasmus+, pédagogie.',b:'You are a member of the jury of the French "certification complementaire DNL" oral exam, held in English. Ask about his motivation, his Erasmus+ experience, how he would teach his subject in English, and politely challenge his answers.'},
+{k:'social',t:'Dîner chez l\'habitant',d:'Small talk, culture, humour avec une famille irlandaise.',b:'You are the host of an Irish family welcoming him for dinner. Chat about food, culture, differences between France and Ireland, travel and funny anecdotes. Use common idioms naturally.'}];
+const CAT={tenses:'temps verbaux',prepositions:'prépositions',articles:'articles',word_order:'ordre des mots',questions:'formulation des questions',false_friends:'faux amis',vocabulary:'vocabulaire',agreement:'accords',pronunciation:'mots mal compris',other:'autres'};
+let S={level:'B1+',sessions:[]};
+let CFG={key:'',model:'',accent:'en-GB',voice:''};
+let cur=null,busy=false,listening=false,base='',rec=null;
+
+/* ---------- storage ---------- */
+function load(){try{const v=JSON.parse(localStorage.getItem('fluent.v1')||'null');if(v)S=v}catch(e){}try{const c=JSON.parse(localStorage.getItem('fluent.cfg')||'null');if(c)CFG={...CFG,...c}}catch(e){}}
+function save(){try{localStorage.setItem('fluent.v1',JSON.stringify(S))}catch(e){}}
+function saveCfg(){try{localStorage.setItem('fluent.cfg',JSON.stringify(CFG))}catch(e){}}
+
+/* ---------- Gemini ---------- */
+async function gemini(contents,sys,json){
+  if(!CFG.key||!CFG.model)throw {msg:'Clé ou modèle manquant : va dans Réglages.'};
+  const body={contents,generationConfig:{temperature:json?0.3:0.8}};
+  if(sys)body.systemInstruction={parts:[{text:sys}]};
+  if(json)body.generationConfig.responseMimeType='application/json';
+  let r;
+  try{r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(CFG.model)}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':CFG.key},body:JSON.stringify(body)})}
+  catch(e){throw {msg:'Pas de connexion à Gemini. Vérifie ta connexion internet.'}}
+  const d=await r.json().catch(()=>({}));
+  if(!r.ok){const m=d.error?.message||'';throw {msg:r.status===429?'Quota gratuit atteint pour ce modèle. Attends une minute ou choisis un autre modèle dans Réglages.':(r.status===400||r.status===403)&&/key/i.test(m)?'Clé API refusée : vérifie-la dans Réglages.':'Erreur Gemini ('+r.status+') : '+m.slice(0,160)}}
+  const t=(d.candidates?.[0]?.content?.parts||[]).filter(p=>!p.thought).map(p=>p.text||'').join('').trim();
+  if(!t)throw {msg:'Réponse vide de Gemini, réessaie.'};
+  return t;
+}
+const toContents=msgs=>msgs.map(m=>({role:m.role,parts:[{text:m.text}]}));
+async function loadModels(){
+  const st=$('#keyState');st.className='small';st.textContent='Test en cours…';
+  try{
+    const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=200',{headers:{'x-goog-api-key':CFG.key}});
+    const d=await r.json();if(!r.ok)throw 0;
+    const ms=(d.models||[]).filter(m=>(m.supportedGenerationMethods||[]).includes('generateContent')).map(m=>m.name.replace('models/','')).filter(n=>/gemini/i.test(n)&&!/tts|image|embed|audio|live|vision|learnlm|robotics|computer/i.test(n));
+    if(!ms.length)throw 0;
+    if(!ms.includes(CFG.model))CFG.model=ms.find(n=>/flash/i.test(n)&&!/lite|preview|exp/i.test(n))||ms.find(n=>/flash/i.test(n))||ms[0];
+    $('#model').innerHTML=ms.map(n=>`<option ${n===CFG.model?'selected':''}>${esc(n)}</option>`).join('');
+    saveCfg();st.className='ok';st.textContent='Clé valide ✓';$('#noKey').hidden=true;
+  }catch(e){st.className='bad';st.textContent='Clé refusée ou pas de connexion.'}
+}
+
+/* ---------- voice ---------- */
+let voices=[];
+function listVoices(){voices=(speechSynthesis?.getVoices()||[]).filter(v=>/^en/i.test(v.lang));
+  if(!CFG.voice){const p=voices.find(v=>/en-(GB|IE)/i.test(v.lang)&&/natural|google|neural/i.test(v.name))||voices.find(v=>/en-(GB|IE)/i.test(v.lang))||voices[0];CFG.voice=p?.name||''}
+  $('#voice').innerHTML=voices.length?voices.map(v=>`<option value="${esc(v.name)}" ${v.name===CFG.voice?'selected':''}>${esc(v.name)} (${esc(v.lang)})</option>`).join(''):'<option value="">Aucune voix anglaise trouvée</option>'}
+function speak(text,force){
+  if(!('speechSynthesis' in window)||(!force&&!$('#auto').checked))return;
+  speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);
+  const v=voices.find(v=>v.name===CFG.voice);if(v){u.voice=v;u.lang=v.lang}else u.lang='en-GB';
+  u.rate=+$('#rate').value;speechSynthesis.speak(u);
+}
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+function micClick(){
+  if(!SR)return;
+  if(listening){rec&&rec.stop();return}
+  try{speechSynthesis.cancel()}catch(e){}
+  base=$('#inp').value?$('#inp').value.trim()+' ':'';
+  rec=new SR();rec.lang=CFG.accent;rec.interimResults=true;rec.continuous=true;
+  rec.onresult=e=>{let fin='',tmp='';for(let i=e.resultIndex;i<e.results.length;i++){const t=e.results[i][0].transcript;if(e.results[i].isFinal)fin+=t+' ';else tmp+=t}base+=fin;$('#inp').value=base+tmp};
+  rec.onstart=()=>{listening=true;$('#mic').classList.add('on')};
+  rec.onend=()=>{listening=false;$('#mic').classList.remove('on');$('#inp').value=base.trim()?base:$('#inp').value};
+  rec.onerror=e=>{if(e.error==='not-allowed'){$('#micHint').hidden=false;$('#micHint').textContent='Le micro a été refusé. Autorise-le dans le navigateur (icône à gauche de l\'adresse), ou ouvre la page via https ou localhost.'}};
+  try{rec.start()}catch(e){}
+}
+function stopMic(){return new Promise(r=>{if(!listening||!rec)return r();rec.addEventListener('end',()=>r(),{once:true});rec.stop();setTimeout(r,1500)})}
+
+/* ---------- render ---------- */
+function recurring(){const c={};for(const s of S.sessions)for(const e of s.errors||[])c[e.cat]=(c[e.cat]||0)+1;return Object.entries(c).sort((a,b)=>b[1]-a[1])}
+const errHtml=e=>`<div class="err"><s>${esc(e.said)}</s> → <ins>${esc(e.better)}</ins><span class="tag">${esc(CAT[e.cat]||e.cat)}</span><br><span class="small">${esc(e.why_fr)}</span></div>`;
+function render(){
+  $('#lvl').textContent=S.level;$('#noKey').hidden=!!CFG.key;
+  const le=CFG.lastExport,ls=le?new Date(le).toLocaleDateString('fr-FR'):'jamais';
+  $('#expLast').textContent=ls;$('#expRemind').hidden=!S.sessions.length||(le&&Date.now()-le<14*864e5)||(le&&S.sessions.at(-1).at<le);
+  $('#expInfo').textContent=`Télécharge un fichier de sauvegarde, à réimporter dans Réglages sur un autre appareil ou navigateur. Dernier export : ${ls}.`;
+  $('#scs').innerHTML=SC.map(s=>`<button class="sc ${s.k==='test'?'test':''}" data-k="${s.k}"><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p></button>`).join('');
+  const rc=recurring(),max=rc[0]?.[1]||1;
+  $('#cats').innerHTML=rc.length?rc.map(([k,n])=>`<div class="row"><span>${esc(CAT[k]||k)}</span><div class="meter"><i style="width:${n/max*100}%"></i></div><b>${n}</b></div>`).join(''):'<p class="empty">Fais une première session : tes erreurs fréquentes apparaîtront ici.</p>';
+  const errs=S.sessions.slice().reverse().flatMap(s=>s.errors||[]).slice(0,20);
+  $('#errs').innerHTML=errs.length?errs.map(errHtml).join(''):'<p class="empty">Aucune correction pour l\'instant.</p>';
+  const seen=new Set(),voc=S.sessions.slice().reverse().flatMap(s=>s.vocab||[]).filter(v=>{const k=(v.en||'').toLowerCase();if(seen.has(k))return false;seen.add(k);return true}).slice(0,40);
+  $('#voc').innerHTML=voc.length?voc.map(v=>`<li><b>${esc(v.en)}</b> : ${esc(v.fr)}<br><span class="small">${esc(v.example)}</span></li>`).join(''):'<li class="empty">Le vocabulaire de tes sessions s\'ajoutera ici.</li>';
+  const words=S.sessions.reduce((a,s)=>a+(s.words||0),0),mins=Math.round(S.sessions.reduce((a,s)=>a+(s.mins||0),0));
+  $('#stats').innerHTML=[['Sessions',S.sessions.length],['Mots prononcés',words],['Minutes',mins],['Niveau',S.level]].map(([l,v])=>`<div class="stat"><span class="small">${l}</span><strong>${esc(v)}</strong></div>`).join('');
+  $('#hist').innerHTML=S.sessions.length?S.sessions.slice().reverse().map(s=>`<li><b>${esc(s.cefr)}</b> · ${esc(s.title)} <span class="small">· ${new Date(s.at).toLocaleDateString('fr-FR')} · ${s.words||0} mots</span><br><span class="small">${esc(s.summary_fr)}</span></li>`).join(''):'<li class="empty">Pas encore de session.</li>';
+}
+
+/* ---------- conversation ---------- */
+function focusLine(){const rc=recurring().slice(0,2).map(([k])=>k.replace('_',' '));return rc.length?` Over the conversation, create natural opportunities for him to practise: ${rc.join(' and ')}.`:''}
+function brief(sc){return `You are a friendly native English speaking conversation partner helping a French vocational high-school teacher become fluent in English. He teaches electronics, networks and cybersecurity (CIEL) and electrical systems (MELEC), and runs Erasmus+ projects. His current level: ${S.level}. His goal: B2+ then C1.
+Scenario: ${sc.b}
+Rules: speak only English. Keep each reply short: 1 to 3 spoken sentences (about 45 words max), then usually one open question that makes him talk more. Use language just above his level, with a few natural expressions. Do not correct him during the conversation; only if a mistake blocks understanding, rephrase naturally ("Oh, you mean...?"). He uses speech-to-text, so ignore punctuation and small transcription glitches. No lists, no markdown, no emojis: your text is read aloud.${focusLine()}`}
+function bubble(role,text){const d=document.createElement('div');d.className='msg '+role;const p=document.createElement('span');p.textContent=text;d.append(p);if(role==='ai'){const b=document.createElement('button');b.className='say';b.textContent='▶ réécouter';b.onclick=()=>speak(p.textContent,true);d.append(b)}$('#chat').append(d);$('#chat').scrollTop=1e9;return p}
+function start(k){
+  if(!CFG.key||!CFG.model){$('#noKey').hidden=false;document.querySelector('nav [data-v=set]').click();return}
+  const sc=SC.find(s=>s.k===k);cur={sc,sys:brief(sc),msgs:[{role:'user',text:'(Start the conversation now with your first line.)'}],at:Date.now(),me:0};
+  $('#pick').hidden=true;$('#deb').hidden=true;$('#talk').hidden=false;$('#chat').innerHTML='';
+  $('#scT').textContent=sc.t;$('#scD').textContent=sc.d;updTurns();ask();
+}
+async function ask(){
+  busy=true;lock();const p=bubble('ai','…');
+  try{const t=await gemini(toContents(cur.msgs),cur.sys);p.textContent=t;cur.msgs.push({role:'model',text:t});speak(t)}
+  catch(e){p.textContent='('+(e.msg||'Erreur')+' Touche Envoyer pour réessayer.)';if(cur.msgs.length>1&&cur.msgs.at(-1).role==='user'){const m=cur.msgs.pop();$('#inp').value=m.text;cur.me--;updTurns()}}
+  busy=false;lock();
+}
+function updTurns(){$('#turns').textContent=cur.me+(cur.me>1?' réponses':' réponse')+(cur.sc.k==='test'?' / 6':'')}
+function lock(){$('#send').disabled=busy;$('#help').disabled=busy||!cur;$('#end').disabled=busy||!cur||cur.me<2}
+async function send(){
+  if(busy||!cur)return;if(listening)await stopMic();
+  const t=$('#inp').value.trim();
+  if(!t){if(cur.msgs.at(-1).role==='user')await ask();return}
+  $('#inp').value='';base='';
+  bubble('me',t);cur.msgs.push({role:'user',text:t});cur.me++;updTurns();
+  await ask();
+  if(cur&&cur.sc.k==='test'&&cur.me>=6){const h=document.createElement('div');h.className='helpbox';h.textContent='Test terminé : touche « Terminer et debrief » pour voir ton niveau.';$('#chat').append(h);$('#chat').scrollTop=1e9}
+}
+function transcript(){return cur.msgs.slice(1).map(m=>(m.role==='user'?'LEARNER: ':'PARTNER: ')+m.text).join('\n')}
+async function help(){
+  if(busy||!cur)return;busy=true;lock();const h=document.createElement('div');h.className='helpbox';h.textContent='Je cherche des idées…';$('#chat').append(h);$('#chat').scrollTop=1e9;
+  try{h.textContent=await gemini([{role:'user',parts:[{text:`A French learner of English (level ${S.level}) is stuck in this conversation. Write in French: 2 short ideas of what he could answer to the partner's last line, each followed by one natural English model sentence he can say. Plain text, no markdown, under 80 words.\n\n${transcript()}`}]}])}
+  catch(e){h.textContent=e.msg||'Aide indisponible pour le moment.'}
+  busy=false;lock();
+}
+async function finish(){
+  if(busy||!cur)return;busy=true;lock();if(listening)await stopMic();try{speechSynthesis.cancel()}catch(e){}
+  $('#talk').hidden=true;const D=$('#deb');D.hidden=false;D.innerHTML='<div class="card"><h3>Analyse de ta session…</h3><p class="small">Ton coach relit tout ce que tu as dit. Quelques secondes.</p></div>';
+  const isTest=cur.sc.k==='test';
+  const prompt=`You are an expert CEFR examiner and English coach for a French teacher (current estimate ${S.level}, target C1). Analyse ONLY the LEARNER turns of this spoken conversation (speech-to-text: ignore punctuation, capitals and obvious transcription glitches).${isTest?' This was a placement test: estimate the level carefully.':''}
+Return JSON only, with this shape:
+{"cefr":"one of A2, A2+, B1, B1+, B2, B2+, C1, C2","scores":{"fluency":0-5,"grammar":0-5,"vocabulary":0-5,"interaction":0-5},"summary_fr":"2-3 phrases en français, honnêtes et encourageantes","strengths_fr":["...","..."],"errors":[{"said":"exact learner words","better":"corrected natural version","why_fr":"règle courte en français","cat":"tenses|prepositions|articles|word_order|questions|false_friends|vocabulary|agreement|pronunciation|other"}],"upgrades":[{"said":"correct but basic learner sentence","c1":"more natural, richer C1 version"}],"vocab":[{"en":"useful word or phrase","fr":"traduction","example":"short example sentence"}],"next_focus_fr":"une phrase : sur quoi travailler la prochaine fois"}
+Up to 6 errors (most important first), up to 3 upgrades, up to 6 vocab items useful for him on this topic. Use numbers for scores.
+
+TRANSCRIPT:
+${transcript()}`;
+  try{
+    const raw=await gemini([{role:'user',parts:[{text:prompt}]}],null,true);
+    const r=JSON.parse(raw.replace(/^```(?:json)?\s*|\s*```$/g,''));
+    const words=cur.msgs.filter((m,i)=>i>0&&m.role==='user').reduce((a,m)=>a+m.text.split(/\s+/).filter(Boolean).length,0);
+    const s={kind:'session',at:cur.at,title:cur.sc.t,mins:(Date.now()-cur.at)/60000,words,cefr:String(r.cefr||'?'),scores:r.scores||{},summary_fr:r.summary_fr||'',strengths_fr:r.strengths_fr||[],errors:(r.errors||[]).slice(0,6),upgrades:(r.upgrades||[]).slice(0,3),vocab:(r.vocab||[]).slice(0,6),next_focus_fr:r.next_focus_fr||''};
+    S.sessions.push(s);
+    if(isTest)S.level=s.cefr;else if(S.sessions.length>=3)S.level=S.sessions.slice(-3).map(x=>x.cefr).sort().at(1)||S.level;
+    save();showDebrief(s,isTest);render();
+  }catch(e){D.innerHTML=`<div class="card"><h3>Le debrief n'a pas abouti</h3><p class="small">${esc(e.msg||'Réponse illisible.')} Ta conversation est encore en mémoire.</p><button class="send" id="retry">Réessayer</button></div>`;$('#retry').onclick=()=>{busy=false;finish()};busy=false;return}
+  busy=false;cur=null;lock();
+}
+function showDebrief(s,isTest){
+  const L={fluency:'Fluidité',grammar:'Grammaire',vocabulary:'Vocabulaire',interaction:'Interaction'};
+  $('#deb').innerHTML=`<div class="card"><div class="big"><strong>${esc(s.cefr)}</strong><div><h3 style="margin:0">${isTest?'Ton niveau estimé':'Niveau de cette session'}</h3><span class="small">${esc(s.title)} · ${s.words} mots prononcés</span></div></div>
+  <p>${esc(s.summary_fr)}</p>${Object.entries(L).map(([k,l])=>{const v=Math.max(0,Math.min(5,+s.scores[k]||0));return `<div class="row"><span>${l}</span><div class="meter"><i style="width:${v*20}%"></i></div><b>${v}/5</b></div>`}).join('')}
+  ${s.strengths_fr.length?`<p class="small" style="margin-top:12px"><b>Points forts :</b> ${s.strengths_fr.map(esc).join(' · ')}</p>`:''}</div>
+  <div class="card"><h3>À corriger</h3>${s.errors.length?s.errors.map(errHtml).join(''):'<p class="empty">Rien de bloquant, bravo.</p>'}</div>
+  ${s.upgrades.length?`<div class="card"><h3>Pour sonner plus C1</h3>${s.upgrades.map(u=>`<div class="err">${esc(u.said)}<br>→ <ins>${esc(u.c1)}</ins></div>`).join('')}</div>`:''}
+  <div class="card"><h3>Vocabulaire du jour</h3><ul class="clean">${s.vocab.map(v=>`<li><b>${esc(v.en)}</b> : ${esc(v.fr)}<br><span class="small">${esc(v.example)}</span></li>`).join('')}</ul></div>
+  <div class="card"><h3>Prochaine fois</h3><p style="margin:0">${esc(s.next_focus_fr)}</p><div class="tools"><button class="send" id="again">Nouvelle session</button></div></div>`;
+  $('#again').onclick=()=>{$('#deb').hidden=true;$('#pick').hidden=false;window.scrollTo(0,0)};
+}
+
+/* ---------- wiring ---------- */
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-selected',x===b));document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!=='v-'+b.dataset.v)});
+$('#scs').onclick=e=>{const b=e.target.closest('.sc');if(b)start(b.dataset.k)};
+$('#send').onclick=send;$('#help').onclick=help;$('#end').onclick=finish;$('#mic').onclick=micClick;
+$('#inp').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}});
+$('#saveKey').onclick=()=>{CFG.key=$('#key').value.trim();saveCfg();if(CFG.key)loadModels()};
+$('#model').onchange=e=>{CFG.model=e.target.value;saveCfg()};
+$('#accent').onchange=e=>{CFG.accent=e.target.value;saveCfg()};
+$('#voice').onchange=e=>{CFG.voice=e.target.value;saveCfg()};
+$('#testVoice').onclick=()=>speak('Hi! I\'m your English partner. Shall we have a chat?',true);
+function exportData(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:'application/json'}));a.download='fluent-progression-'+new Date().toLocaleDateString('fr-CA')+'.json';document.body.append(a);a.click();a.remove();CFG.lastExport=Date.now();saveCfg();$('#ioState').textContent='Fichier exporté.';render()}
+$('#exp').onclick=exportData;$('#exp2').onclick=exportData;$('#exp3').onclick=exportData;
+$('#imp').onchange=async e=>{try{const v=JSON.parse(await e.target.files[0].text());if(!Array.isArray(v.sessions))throw 0;S=v;save();render();$('#ioState').textContent='Progression importée ✓'}catch(x){$('#ioState').textContent='Fichier non reconnu.'}};
+load();
+$('#key').value=CFG.key;$('#accent').value=CFG.accent;
+if(CFG.model)$('#model').innerHTML=`<option selected>${esc(CFG.model)}</option>`;
+if(!SR){$('#mic').hidden=true;$('#micHint').hidden=false}
+if('speechSynthesis' in window){listVoices();speechSynthesis.onvoiceschanged=listVoices}
+render();lock();
+if(CFG.key)loadModels();
+}
+</script>
+</body>
+</html>
